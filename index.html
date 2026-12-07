@@ -22,17 +22,29 @@
         <button class="task-form__button">Создать</button>
       </form>
       <section class="task-container">
-        <div class="filter-tasks">
-          <p class="filter-tasks__title">Фильтр задач:</p>
-          <div class="filter-buttons-container">
-            <button class="filter-task-button">Все</button>
-            <button class="filter-task-button">Активные</button>
-            <button class="filter-task-button">Завершенные</button>
+        <header class="task-container__header">
+          <div class="filter-tasks">
+            <p class="filter-tasks__title">Фильтр задач:</p>
+            <div class="filter-buttons-container">
+              <button class="filter-task-button">Все</button>
+              <button class="filter-task-button">Активные</button>
+              <button class="filter-task-button">Завершенные</button>
+            </div>
           </div>
-        </div>
-        <div class="counter-container">
-          <p class="counter-title">Всего:</p>
-          <div class="counter-task">0</div>
+          <div class="counter-container">
+            <p class="counter-title">Всего:</p>
+            <div class="counter-task">0</div>
+          </div>
+        </header>
+
+        <div class="tasks-list">
+          <div class="tasks-list__empty">
+            <img src="img/clipboard.svg" alt="clipboard" />
+            <p class="task-list__description bold">У вас еще нет зарегистрированных задач</p>
+            <p class="task-list__description">Создавайте задачи и организуйте свои дела</p>
+          </div>
+
+          <ul class="tasks-list__item"></ul>
         </div>
       </section>
     </main>
