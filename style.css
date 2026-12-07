@@ -1,4 +1,10 @@
-* {
+:root {
+  --form-height: 54px;
+}
+
+*,
+*::before,
+*::after {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -11,7 +17,7 @@ button {
 
 body {
   background-color: #1a1a1a;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, sans-serif;
 }
 
 .header {
@@ -24,4 +30,117 @@ body {
   position: relative;
   top: 50%;
   transform: translateY(-50%);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.task-form {
+  display: flex;
+  gap: 8px;
+  margin-top: calc(var(--form-height) / -2);
+  width: 100%;
+  max-width: 736px;
+}
+
+.task-form__input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  border: 0px;
+  font-size: 16px;
+  color: #808080;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #262626;
+}
+
+.task-form__button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  cursor: pointer;
+  font-weight: 700;
+  height: 54px;
+  border: 0px;
+  font-size: 14px;
+  border-radius: 8px;
+  color: #f2f2f2;
+  background-color: #1e6f9f;
+  padding: 16px;
+  gap: 8px;
+}
+
+.task-form__button:hover,
+.filter-task-button:hover {
+  background-color: #134969;
+}
+
+.task-form__button::after {
+  content: '+';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  padding-bottom: 2px;
+  border: 1.5px solid currentColor;
+}
+
+.task-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 736px;
+  margin-top: 64px;
+}
+
+.filter-tasks,
+.filter-buttons-container,
+.counter-container {
+  display: flex;
+  align-items: center;
+}
+
+.filter-tasks {
+  gap: 15px;
+}
+
+.filter-tasks__title,
+.counter-title {
+  color: #8284fa;
+  font-weight: bold;
+}
+
+.filter-buttons-container,
+.counter-container {
+  gap: 8px;
+}
+
+.counter-task {
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 2px 8px;
+  color: #d9d9d9;
+  background-color: #333333;
+}
+
+.filter-task-button {
+  cursor: pointer;
+  font-weight: 700;
+  height: 39px;
+  border: 0px;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #f2f2f2;
+  background-color: #1e6f9f;
+  padding: 10px;
 }
