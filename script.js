@@ -3,22 +3,18 @@ let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
 const taskForm = document.querySelector('.task-form');
 const taskInputTextError = document.querySelector('.task-form__text--error');
 const tasksList = document.querySelector('.tasks-list__item');
-const buttonForm = document.getElementById('taskFormButton');
 const inputForm = document.getElementById('taskFormInput');
 const emptyTasksList = document.querySelector('.tasks-list__empty');
 const counter = document.querySelector('.counter-task');
+const filterButtonsContainer = document.querySelector('.filter-buttons-container');
+
+let currentFilter = 'all';
 
 function addTask(event) {
   const value = inputForm.value.trim();
-  const task = {
-    id: crypto.randomUUID(),
-    value,
-    done: false,
-  };
 
   event.preventDefault();
 
-  //валидация
   if (value === '') {
     inputForm.classList.add('task-form__input--error');
     taskInputTextError.textContent = 'Вы не ввели текст';
@@ -26,15 +22,17 @@ function addTask(event) {
     return;
   }
 
+  const task = {
+    id: crypto.randomUUID(),
+    value,
+    done: false,
+  };
+
   tasks.push(task);
-  updateEmptyState();
 
   inputForm.value = '';
 
-  createTaskElement(task);
-  updateCounter();
-
-  localStorage.setItem('tasks', JSON.stringify(tasks));
+  updateTasks();
 }
 
 function createTaskElement(task) {
@@ -71,8 +69,13 @@ function createTaskElement(task) {
 function removeTask(id) {
   tasks = tasks.filter((el) => el.id !== id);
 
+  updateTasks();
+}
+
+function updateTasks() {
   localStorage.setItem('tasks', JSON.stringify(tasks));
 
+  renderTasks();
   updateEmptyState();
   updateCounter();
 }
@@ -83,6 +86,28 @@ function updateEmptyState() {
 
 function updateCounter() {
   counter.textContent = tasks.length;
+}
+
+function getFilteredTasks() {
+  if (currentFilter === 'active') {
+    return tasks.filter((el) => !el.done);
+  }
+
+  if (currentFilter === 'completed') {
+    return tasks.filter((el) => el.done);
+  }
+
+  return tasks;
+}
+
+function renderTasks() {
+  tasksList.innerHTML = '';
+
+  const filteredTasks = getFilteredTasks();
+
+  filteredTasks.forEach((task) => {
+    createTaskElement(task);
+  });
 }
 
 taskForm.addEventListener('submit', addTask);
@@ -102,13 +127,32 @@ tasksList.addEventListener('click', function (event) {
     const id = task.dataset.id;
 
     removeTask(id);
-
-    task.remove();
   }
 });
 
-tasks.forEach((task) => {
-  createTaskElement(task);
+tasksList.addEventListener('change', function (event) {
+  if (event.target.classList.contains('task-checkbox')) {
+    const taskElement = event.target.closest('.task-parent');
+    const id = taskElement.dataset.id;
+
+    const task = tasks.find((el) => el.id === id);
+
+    if (task) {
+      task.done = event.target.checked;
+
+      updateTasks();
+    }
+  }
 });
 
-emptyTasksList.classList.toggle('hidden-clipboard', tasks.length > 0);
+filterButtonsContainer.addEventListener('click', function (event) {
+  if (event.target.classList.contains('filter-task-button')) {
+    currentFilter = event.target.dataset.filter;
+
+    renderTasks();
+  }
+});
+
+renderTasks();
+updateEmptyState();
+updateCounter();

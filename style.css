@@ -218,13 +218,12 @@ body {
   background: url('img/basket.svg') center no-repeat;
   background-size: contain;
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 .button-delete:hover {
   transform: scale(1.2);
-  transition: transform 0.5s;
 }
-
 .task-checkbox {
   appearance: none;
   width: 18px;
