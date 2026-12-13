@@ -1,10 +1,12 @@
 let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
 const taskForm = document.querySelector('.task-form');
 const taskInputTextError = document.querySelector('.task-form__text--error');
 const tasksList = document.querySelector('.tasks-list__item');
 const buttonForm = document.getElementById('taskFormButton');
 const inputForm = document.getElementById('taskFormInput');
 const emptyTasksList = document.querySelector('.tasks-list__empty');
+const counter = document.querySelector('.counter-task');
 
 function addTask(event) {
   const value = inputForm.value.trim();
@@ -30,6 +32,7 @@ function addTask(event) {
   inputForm.value = '';
 
   createTaskElement(task);
+  updateCounter();
 
   localStorage.setItem('tasks', JSON.stringify(tasks));
 }
@@ -71,10 +74,15 @@ function removeTask(id) {
   localStorage.setItem('tasks', JSON.stringify(tasks));
 
   updateEmptyState();
+  updateCounter();
 }
 
 function updateEmptyState() {
   emptyTasksList.classList.toggle('hidden-clipboard', tasks.length > 0);
+}
+
+function updateCounter() {
+  counter.textContent = tasks.length;
 }
 
 taskForm.addEventListener('submit', addTask);
