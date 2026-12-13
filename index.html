@@ -18,9 +18,16 @@
     </header>
     <main class="tasks">
       <form class="task-form">
-        <input class="task-form__input" name="task" placeholder="Новая задача" aria-label="Новая задача" />
-        <button class="task-form__button">Создать</button>
+        <input
+          id="taskFormInput"
+          class="task-form__input"
+          name="task"
+          placeholder="Новая задача"
+          aria-label="Новая задача"
+        />
+        <button id="taskFormButton" class="task-form__button">Создать</button>
       </form>
+      <p class="task-form__text--error"></p>
       <section class="task-container">
         <header class="task-container__header">
           <div class="filter-tasks">
@@ -37,7 +44,7 @@
           </div>
         </header>
 
-        <div class="tasks-list">
+        <div id="tasksList" class="tasks-list">
           <div class="tasks-list__empty">
             <img src="img/clipboard.svg" alt="clipboard" />
             <p class="task-list__description bold">У вас еще нет зарегистрированных задач</p>
@@ -48,5 +55,6 @@
         </div>
       </section>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>
